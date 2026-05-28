@@ -1,0 +1,65 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurban Kesme</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f3f4f6;
+            touch-action: manipulation;
+            font-family: sans-serif;
+        }
+
+        #gorsel {
+            font-size: 150px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #mesaj {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #b91c1c;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gorsel">🐑</div>
+    <div id="mesaj">Kurban Bayramınız Mübarek Olsun!</div>
+
+    <script>
+        const gorsel = document.getElementById('gorsel');
+        const mesaj = document.getElementById('mesaj');
+
+        // Dokunulduğunda veya tıklandığında tetiklenir
+        const kes = () => {
+            // Görseli kesilmiş haline çevir
+            gorsel.innerHTML = '🍖'; 
+            
+            // Mesajı göster
+            mesaj.style.opacity = '1';
+            
+            // Küçük bir titreme efekti
+            gorsel.style.transform = 'scale(0.9)';
+            setTimeout(() => { gorsel.style.transform = 'scale(1)'; }, 100);
+        };
+
+        gorsel.addEventListener('touchstart', kes);
+        gorsel.addEventListener('click', kes);
+    </script>
+</body>
+</html>
+
+```
